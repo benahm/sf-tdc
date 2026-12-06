@@ -163,7 +163,7 @@ export const renderDashboard = (data: DashboardData): string => {
             </div>
             <div class="moves" id="moves"></div>
           </section>
-          <div class="panel"${hasRepaymentHistory ? '' : ' hidden'}>
+          <div class="panel" id="trajectory"${data.history.length ? '' : ' hidden'}>
             <div class="panelhead">
               <div>
                 <h2>The repayment trajectory</h2>

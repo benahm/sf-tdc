@@ -267,7 +267,7 @@ function niceStep(max) {
   return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * mag;
 }
 function draw() {
-  if (!data.forecast) return;
+  if (!data.history.length) return;
   const events = visibleHistory();
   totals(events);
   const host = $("chart");
@@ -289,8 +289,8 @@ function draw() {
     /* The forecast starts today from the last committed debt, at the pace since the latest baseline */
     start = Math.max(Date.parse(data.generatedAt), lastT),
     goalT = data.goal ? Date.parse(data.goal.date) : NaN,
-    payoffT = f.payoffDate ? Math.max(Date.parse(f.payoffDate), start) : Infinity,
-    project = last.debt > 0,
+    payoffT = f?.payoffDate ? Math.max(Date.parse(f.payoffDate), start) : Infinity,
+    project = Boolean(f) && last.debt > 0,
     /* Up to the goal date, or as far ahead as the history looks back: a payoff in ten years must not flatten it */
     endT = goalT > start ? goalT : Math.min(payoffT, start + Math.max(lastT - firstT, 30 * DAY)),
     projected = (t) => Math.max(last.debt - (f.paidPerDay * (t - start)) / DAY, 0),
@@ -1213,7 +1213,7 @@ function showCommit(e) {
 function balanceEventLabel(kind) {
   if (kind === "baseline") return "Ledger baseline · no coins";
   if (kind === "merge") return "Merged ledger · no coins";
-  return "Portfolio revaluation · rules or engines changed · no coins";
+  return "Portfolio revaluation · rules, costs or engines changed · no coins";
 }
 function renderEvents() {
   $("events").replaceChildren();

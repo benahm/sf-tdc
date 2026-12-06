@@ -101,6 +101,31 @@ describe('dashboard', () => {
       .and.include('<div class="ledgerline" hidden>');
   });
 
+  it('keeps the trajectory visible across a price cut and resumes forecasting from the new balance', async () => {
+    await writeSources(root, { 'classes/LeadService.cls': SOURCE.replace('AccountService', 'LeadService') });
+    await TdcScan.run([]);
+    commitAll(root, 'Alice', 'chore: baseline', '2026-10-01T10:00:00Z');
+    const project = await loadProject(root);
+    project.config.severityCosts.Low = 2;
+    await writeFile(project.configFile, JSON.stringify(project.config));
+    await TdcScan.run([]);
+    commitAll(root, 'Alice', 'chore: lower rate', '2026-10-10T10:00:00Z');
+    const repriced = await dashboardData(project);
+    expect(repriced.history.map(({ kind, debt }) => [kind, debt])).to.deep.equal([
+      ['baseline', 10],
+      ['rules-changed', 4],
+    ]);
+    expect(repriced.forecast).to.equal(undefined);
+    expect(renderDashboard(repriced)).to.include('<div class="panel" id="trajectory">');
+
+    await writeSources(root, { 'classes/AccountService.cls': SOURCE.replace("System.debug('test');", '') });
+    await TdcScan.run([]);
+    commitAll(root, 'Alice', 'fix: remove debug', '2026-10-12T10:00:00Z');
+    const repaid = await dashboardData(project);
+    expect(repaid.forecast?.paidPerDay).to.equal(1);
+    expect(repaid.forecast?.payoffDate).to.be.a('string');
+  });
+
   it('ranks the collectors without their emails or the snippets of their commits', async () => {
     commitAll(root, 'Alice', 'chore: baseline', '2026-10-01T10:00:00Z');
     await writeSources(root, { 'classes/AccountService.cls': SOURCE.replace("System.debug('test');", '') });
