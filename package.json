@@ -4,11 +4,11 @@
   "version": "0.0.7-beta",
   "dependencies": {
     "@oclif/core": "^5.0.0",
-    "@salesforce/code-analyzer-core": "0.53.0",
-    "@salesforce/code-analyzer-eslint-engine": "0.47.0",
-    "@salesforce/code-analyzer-flow-engine": "0.41.0",
-    "@salesforce/code-analyzer-pmd-engine": "0.46.0",
-    "@salesforce/code-analyzer-regex-engine": "0.40.0",
+    "@salesforce/code-analyzer-core": "0.54.0",
+    "@salesforce/code-analyzer-eslint-engine": "0.48.0",
+    "@salesforce/code-analyzer-flow-engine": "0.42.0",
+    "@salesforce/code-analyzer-pmd-engine": "0.48.0",
+    "@salesforce/code-analyzer-regex-engine": "0.41.0",
     "@salesforce/core": "^9.1.11",
     "@salesforce/sf-plugins-core": "^13.0.4",
     "@salesforce/source-deploy-retrieve": "^13.6.0"
